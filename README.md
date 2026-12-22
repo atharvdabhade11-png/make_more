@@ -62,4 +62,64 @@ h=torch.tanh(embs.view(-1,6) @ W1+b1)
 
 ### 4. Tensor View
 - view in pytorch is a very efficient way to make changes in vectors dimention
-- vectors in
+- vectors in memory are stored in long sequence of data of the vector/matrix and view can directly make changes on it
+
+```python
+a=torch.arange(18)
+a
+a.shape
+a.view(2,9) #as long as the multiplication of the value's is 18 ie the original it works
+a
+a.view(9,2)
+a
+a.view(3,3,2)
+a
+```
+
+### 5. Cross Entropy
+
+```python
+loss=F.cross_entropy(logits,Y)
+```
+
+- does the same task as converting logits to loss function
+- use this as it is more efficient for both forward and backward pass
+- it is used in fused kernel and is numerically well behaved ie handels extreme values well
+- the main problem comes during exp what exp does is for high value give inf which screws the dataset
+- so pytorch it self subtracts the max of the given logits from the entire set which keeps it same
+
+### 6. Softmax
+
+```python
+probs=F.softmax(logits,dim=1)
+```
+
+- Softmax converts logits into probabilities between 0 and 1, where the sum of probabilities along the specified dimension is 1.
+
+### 7. Vector Embedding
+- vector embedding: the nn chunking similar sounding/ meaning words in vector space together
+
+### 8. Overfitting
+- overfitting: when the nn instead of learning general patterns learn the exact values and dont generalize
+
+### 9. Loss Optimization
+- different ways to reduce loss function
+
+### 10. Learning Rate Optimization
+
+```python
+lre=torch.linspace(-3,0,1000) #1000 steps
+lrs=10**lre
+```
+
+### 11. Input Block Size
+- increasing input characters block_size=x
+
+### 12. Hidden Layer Optimization
+- optimizing the number of neurons in the hidden layer
+
+### 13. Embedding Dimension Optimization
+- optimizing the dimension of vector embedding
+
+### 14. Training Iterations
+- increase the number of iterations
