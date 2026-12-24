@@ -123,3 +123,69 @@ lrs=10**lre
 
 ### 14. Training Iterations
 - increase the number of iterations
+
+## Lessons Learned – Part 3
+
+### 1. Kaiming Initialization (Weight Initialization)
+
+We learned how to initialize weights using a normal distribution while scaling them according to the number of input neurons (`fan_in`) and the activation function's gain.
+
+**Formula:**
+
+\[
+W = \frac{\text{randn} \times gain}{\sqrt{fan\_in}}
+\]
+
+- `randn`: Generates random numbers from a standard normal distribution.
+- `fan_in`: Number of input connections to a neuron.
+- `gain`: Scaling factor determined by the activation function.
+
+**Recommended gains:**
+
+| Activation Function | Gain |
+|---|---:|
+| Linear | 1 |
+| Tanh | 5/3 |
+| ReLU | √2 ≈ 1.414 |
+| Leaky ReLU | √(2/(1 + a²)) |
+| Sigmoid | 1 |
+| SELU | 3/4 |
+
+Here, `a` represents the negative slope of Leaky ReLU.
+
+### 2. Batch Normalization Layer
+
+Batch Normalization normalizes the activations of a neural network layer to maintain a stable distribution during training.
+
+**Normalization formula:**
+
+\[
+\hat{x} = \frac{x-\mu}{\sqrt{\sigma^2+\epsilon}}
+\]
+
+Where:
+- `x`: Input activation.
+- `μ`: Mean of the current batch.
+- `σ²`: Variance of the current batch.
+- `ε`: Small constant added for numerical stability to prevent division by zero when variance is zero or extremely small.
+
+**Scale and Shift:**
+
+After normalization, we apply two learnable parameters:
+
+\[
+y = \gamma\hat{x}+\beta
+\]
+
+- `gamma`: Scale parameter (gain), initialized using `torch.ones(dim)`.
+- `beta`: Shift parameter (bias), initialized using `torch.zeros(dim)`.
+
+Both parameters are updated through backpropagation.
+
+**Training vs Inference:**
+
+- During training, calculate mean and variance from the current batch.
+- Maintain running mean and variance using momentum.
+- During inference, use the accumulated running mean and variance instead of calculating statistics from the current batch.
+- `self.training` determines whether the layer operates in training or evaluation mode.
+- `model.train()` enables training mode, while `model.eval()` enables evaluation mode.
